@@ -1,33 +1,22 @@
-FROM python:3.10-slim AS base
+# Start from official Airflow image (pick your version)
+FROM apache/airflow:2.10.2 
 
-WORKDIR /app
+# Switch to root to install extra packages
+USER root
 
-RUN apt-get update && apt-get install -y \
+# Install system-level dependencies (e.g. postgres client)
+RUN apt-get update && apt-get install -y --no-install-recommends \
     postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Switch back to airflow user
+USER airflow
 
+# Copy requirements and install Python dependencies
+COPY requirements.txt /
+RUN pip install --no-cache-dir -r /requirements.txt
 
-
-RUN apt-get update && apt-get install -y cron 
-
-RUN mkdir -p ./log
-
-
-COPY scripts/ ./scripts/
-COPY data/ ./data/
-COPY sql/ ./sql/
-COPY run_pipeline.sh . 
-COPY pipeline-cron /etc/cron.d/pipeline-cron
-
-# Set proper permissions
-RUN chmod +x run_pipeline.sh
-RUN chmod 0644 /etc/cron.d/pipeline-cron
-
-# Apply cron job and create log file
-RUN crontab /etc/cron.d/pipeline-cron
-RUN touch /app/log/netflix_logs.log
-
-CMD ["cron","-f"]
+# Copy your project files into the Airflow home
+COPY --chown=airflow:airflow scripts/ /opt/airflow/scripts/
+COPY --chown=airflow:airflow data/ /opt/airflow/data/
+COPY --chown=airflow:airflow sql/ /opt/airflow/sql/

@@ -1,0 +1,5 @@
+[2025-09-24T22:33:23.326+0000] {processor.py:186} INFO - Started process (PID=164) to work on /opt/airflow/dags/movie_dag.py
+[2025-09-24T22:33:23.328+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/movie_dag.py for tasks to queue
+[2025-09-24T22:33:23.345+0000] {logging_mixin.py:190} INFO - [2025-09-24T22:33:23.343+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/movie_dag.py
+[2025-09-24T22:33:23.414+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/movie_dag.py
+[2025-09-24T22:33:23.461+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/movie_dag.py took 0.213 seconds
